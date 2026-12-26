@@ -9,7 +9,7 @@ local_scheme = "dirty-tag"
 name = "ripple-effect"
 dynamic = ["version"]
 description = "Know your blast radius before you push"
-readme = "README.rst"
+readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -50,9 +50,53 @@ dev = [
 ripple-effect = "ripple_effect.__main__:main"
 
 [project.urls]
+Documentation = "https://zsimic.github.io/ripple-effect/"
 Source = "https://github.com/zsimic/ripple-effect"
 Changelog = "https://github.com/zsimic/ripple-effect/blob/main/CHANGELOG.md"
 
+
+[tool.rumdl]
+cache-dir = ".tox/.rumdl_cache"
+disable = [
+    "MD014", # `$` before a command, with no output shown
+]
+extend-enable = [  # Off by default
+    "MD070", # code block closed too early, by a fence inside it
+    "MD080", # two headings with the same anchor
+    "MD083", # garbled characters (encoding)
+    "MD084", # invisible character next to a space
+    "MD088", # curly quotes: they break grep, and commands that get pasted
+]
+
+[tool.rumdl.per-file-ignores]
+"CHANGELOG.md" = ["MD080"]  # Same headings in each version
+"guide/index.md" = ["MD041"]  # Starts with the `<div>` its title is in
+
+[tool.rumdl.MD007]
+indent = 4  # What the guide's renderer needs, 2 would show a flat list
+
+[tool.rumdl.MD013]
+line-length = 104
+tables = false
+code-blocks = false
+stern = true  # No tolerance for a last word that sticks out
+reflow = true  # `rumdl fmt` wraps what's too long
+reflow-break-code-spans = false  # Keep `some command` on one line, for grep
+
+[tool.rumdl.MD033]  # Also catches a `<link>` without backticks: it wouldn't show once rendered
+allowed-elements = ["code", "div", "p"]
+
+[tool.rumdl.MD057]
+absolute-links = "warn"  # Links are relative
+
+[tool.lychee]
+include_fragments = "anchor-only"
+index_files = ["index.html"]  # Of the guide's pages, once built
+exclude_loopback = true
+max_concurrency = 8
+max_retries = 2
+timeout = 15
+no_progress = true
 
 [tool.ruff]
 cache-dir = ".tox/.ruff_cache"

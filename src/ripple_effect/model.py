@@ -22,7 +22,7 @@ from runez.pyenv import PypiStd
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-# Valid config keys, per level (see "Config reference" in README.rst)
+# Valid config keys, per level (see guide/reference.md#config-file)
 TOP_LEVEL_KEYS = ("upstream", "proving-grounds", "source-prefix", "prepare", "python", "test", "downstream-projects")
 GROUP_KEYS = ("description", "source-prefix", "prepare", "python", "test", "sources")
 PROJECT_KEYS = ("source-ref", "prepare", "python", "test")

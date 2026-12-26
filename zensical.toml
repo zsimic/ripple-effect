@@ -1,0 +1,97 @@
+# The user guide, published at https://zsimic.github.io/ripple-effect/ by .github/workflows/guide.yml
+# Preview locally: `tox -e guide -- serve` (or `uvx zensical serve`), then open http://localhost:8000/ripple-effect/
+[project]
+site_name = "ripple-effect"
+site_description = "Test a Python library against the projects that depend on it, before you release it"
+site_url = "https://zsimic.github.io/ripple-effect/"
+repo_url = "https://github.com/zsimic/ripple-effect"
+repo_name = "zsimic/ripple-effect"
+edit_uri = "edit/main/guide/"
+docs_dir = "guide"
+site_dir = ".tox/guide-site"
+copyright = "MIT licensed"
+extra_css = ["assets/extra.css"]
+
+nav = [
+  { "Home" = "index.md" },
+  { "Get started" = "start.md" },
+  { "Your projects" = [
+    { "Local checkouts" = "local.md" },
+    { "Many projects" = "many.md" },
+    { "Test commands" = "test-commands.md" },
+    { "Run it in CI" = "ci.md" },
+  ] },
+  { "Reference" = "reference.md" },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "content.action.edit",
+  "content.code.copy",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.integrate",
+]
+
+[project.theme.icon]
+logo = "lucide/waves"
+repo = "fontawesome/brands/github"
+
+[project.theme.font]
+text = "Inter"
+code = "JetBrains Mono"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "indigo"
+accent = "cyan"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "indigo"
+accent = "cyan"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/zsimic/ripple-effect"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/python"
+link = "https://pypi.org/project/ripple-effect/"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+def_list = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true

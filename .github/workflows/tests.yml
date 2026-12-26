@@ -35,4 +35,4 @@ jobs:
         python-version: "3.14"
 
     - uses: astral-sh/setup-uv@v10.3.0
-    - run: uvx --with tox-uv tox -e style,ty,pyrefly,pyright,mypy,zuban,readme
+    - run: uvx --with tox-uv tox -e style,docs,ty,pyrefly,pyright,mypy,zuban,readme
