@@ -34,9 +34,9 @@ and exits with code 1 if anything failed.
 
 Output is split into `## <Section>` headings, so CI logs and agents can pick out the part they need
 (tests do too, with `extract_section()`): `## Config` (`show`), `## Preparation`, `## Testing`,
-`## Outcome`, and `## Errors` (on stderr: config problems, or `--clean` refusing to clean). Preparation and Testing have a
-`### <package name>` sub-section per project. The headings are the interface, keep them stable;
-what's inside a section is free to change.
+`## Outcome`, and `## Errors` (on stderr: config problems, or `--clean` refusing to clean). Preparation
+and Testing have a `### <package name>` sub-section per project. The headings are the interface, keep
+them stable; what's inside a section is free to change.
 
 `run` also records its full output in `<proving-grounds>/last-run.log` (not in dryrun mode): stdout
 and stderr in the order they were written, including the passed-through output of test commands
@@ -50,6 +50,6 @@ build, tests), shown as `Running: ...`; **`quiet_run()`** for housekeeping and p
 name as such (`uv`, not its full path). The venv health check uses `logger=None`: on a first run it
 would show a confusing "python is not executable" error.
 
-Two settings in `cli.main()` matter here: `AbortException = SystemExit` (otherwise
-`protected_main` logs every abort from runez a second time, e.g. a failed clone), and line-buffered stdout (otherwise, when piped
-to CI or an agent, `print()` output ends up out of order with log lines on stderr).
+Two settings in `cli.main()` matter here: `AbortException = SystemExit` (otherwise `protected_main` logs
+every abort from runez a second time, e.g. a failed clone), and line-buffered stdout (otherwise, when
+piped to CI or an agent, `print()` output ends up out of order with log lines on stderr).

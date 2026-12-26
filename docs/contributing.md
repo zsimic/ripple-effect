@@ -1,8 +1,8 @@
 # Contributing
 
-`tox.ini` is the hub: every check is a tox env, and `.github/workflows/` only calls them. Plain
-`tox` runs the tests, coverage, style, five type checkers and the README check. `tox -e reformat`
-fixes formatting. `tox -e basedpyright` exists but isn't gated (it reports many warnings).
+`tox.ini` is the hub: every check is a tox env, and `.github/workflows/` only calls them. Plain `tox`
+runs all those that must pass, five type checkers included. `tox -e reformat` fixes the formatting of
+code and markdown. `tox -e basedpyright` exists but isn't gated (it reports many warnings).
 
 `.venv/bin/pytest` works too, after a `uv sync`.
 
@@ -33,7 +33,32 @@ fixes formatting. `tox -e basedpyright` exists but isn't gated (it reports many 
   worth communicating.
 - Small constant collections are tuples (see the `*_KEYS` constants in `model.py`).
 - A one-line docstring on every public function and class.
-- Lean on runez: `runez.run()` and file helpers are dryrun-aware, so every operation honors
-  `--dryrun` without extra code.
 - `ripple-effect.yml` at the repo root tests runez against this repo and portable-python; it's also
   what `test_default_config` copies.
+
+## The guide
+
+`guide/` is for users. `.github/workflows/guide.yml` publishes it from `main`, not at each release:
+mention what isn't released yet as such.
+
+- `tox -e guide` builds it, and fails on a broken link. `tox -e guide -- serve` previews it.
+- `tox -e links` checks all links, also those to the web, and from the README to the guide.
+- A page that's not in the `nav` of [zensical.toml](../zensical.toml) isn't reported.
+- Output shown there comes from real runs, shortened with `...`.
+
+The README is also the project's page on PyPI: its links must be absolute.
+
+## Releasing
+
+Record what users will notice in the `Unreleased` section of [CHANGELOG.md](../CHANGELOG.md) as you go.
+Say what changed for them, not how: options and details belong in the guide. Breaking changes must be
+there, marked as such.
+
+To release, from an up-to-date `main` whose CI is green:
+
+1. Check that `CHANGELOG.md` covers `git log <last-tag>..main`, then rename `Unreleased` to
+   `<version> - <date>`, and get that on `main`.
+2. Tag it: `git tag v<version>`, then `git push origin v<version>`. Tags go on `main` only.
+
+The tag triggers `.github/workflows/release.yml`, which runs the checks and publishes to PyPI. The
+version comes from the tag (setuptools-scm), there's nothing to bump in the code.
